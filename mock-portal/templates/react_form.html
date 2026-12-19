@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Partner Intake — Nexus Vendor Hub{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Quick Partner Intake</h1>
+  <p style="color:var(--muted); font-size:14px;">Complete partner contact, tax registration, and department routing details below.</p>
+  <div id="react-root"></div>
+</div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script>
+  const { useState } = React;
+  const h = React.createElement;
+  const DEPARTMENTS = ["AI Engineering", "Cloud Operations", "Procurement", "Finance", "Security"];
+
+  function ControlledForm() {
+    const [form, setForm] = useState({
+      full_name: "",
+      email: "",
+      phone: "",
+      company: "",
+      tax_id: "",
+      city: "",
+      category: "",
+      department: "",
+      start_date: "",
+      notes: "",
+      agree: false,
+    });
+    const [open, setOpen] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+
+    const update = (k) => (e) => {
+      const val = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+      setForm((prev) => ({ ...prev, [k]: val }));
+    };
+
+    const onSubmit = (e) => {
+      e.preventDefault();
+      setSubmitted(true);
+    };
+
+    return h("div", null,
+      h("form", { onSubmit },
+        h("div", { className: "grid" },
+          h("div", null,
+            h("label", { htmlFor: "rf-name" }, "Full Name / Contact Person"),
+            h("input", { id: "rf-name", name: "fullName", type: "text", placeholder: "e.g. Priya Sharma", value: form.full_name, onChange: update("full_name") })
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-email" }, "Work Email Address"),
+            h("input", { id: "rf-email", name: "workEmail", type: "email", placeholder: "name@company.com", value: form.email, onChange: update("email") })
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-phone" }, "Mobile / Phone Number"),
+            h("input", { id: "rf-phone", name: "mobileNumber", type: "tel", placeholder: "+91 ...", value: form.phone, onChange: update("phone") })
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-company" }, "Organization / Company"),
+            h("input", { id: "rf-company", name: "orgName", type: "text", placeholder: "Company Pvt. Ltd.", value: form.company, onChange: update("company") })
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-tax" }, "GST / Tax Registration ID"),
+            h("input", { id: "rf-tax", name: "gstNumber", type: "text", placeholder: "24ABCDE1234F1Z5", value: form.tax_id, onChange: update("tax_id") })
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-city" }, "City Location"),
+            h("input", { id: "rf-city", name: "cityLocation", type: "text", placeholder: "City", value: form.city, onChange: update("city") })
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-category" }, "Vendor / Partner Type"),
+            h("select", { id: "rf-category", name: "partnerType", value: form.category, onChange: update("category") },
+              h("option", { value: "" }, "-- Select Type --"),
+              h("option", { value: "Cloud Services" }, "Cloud Services"),
+              h("option", { value: "IT Consulting" }, "IT Consulting"),
+              h("option", { value: "SaaS Software" }, "SaaS Software"),
+              h("option", { value: "Logistics" }, "Logistics")
+            )
+          ),
+          h("div", { style: { position: "relative" } },
+            h("label", { id: "lbl-dept" }, "Assigned Department"),
+            h("button", {
+              id: "rf-dept-combo",
+              type: "button",
+              role: "combobox",
+              "aria-labelledby": "lbl-dept",
+              "aria-expanded": String(open),
+              style: { width: "100%", textAlign: "left", background: "#ffffff", color: form.department ? "#0f172a" : "#64748b", border: "1px solid #cbd5e1", marginTop: 0, fontWeight: 400 },
+              onClick: () => setOpen((o) => !o),
+            }, form.department || "-- Choose Department --"),
+            open ? h("ul", {
+              role: "listbox",
+              style: { position: "absolute", left: 0, right: 0, top: "100%", background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 8, listStyle: "none", margin: "4px 0 0", padding: 4, zIndex: 20, boxShadow: "0 10px 24px rgba(15,23,42,.1)" }
+            }, DEPARTMENTS.map((d) =>
+              h("li", {
+                key: d,
+                role: "option",
+                "aria-selected": String(form.department === d),
+                style: { padding: "8px 10px", cursor: "pointer", borderRadius: 6, color: "#0f172a", background: form.department === d ? "#eff6ff" : "transparent", fontSize: 13.5 },
+                onClick: () => { setForm((prev) => ({ ...prev, department: d })); setOpen(false); }
+              }, d)
+            )) : null
+          ),
+          h("div", null,
+            h("label", { htmlFor: "rf-start-date" }, "Effective Start Date"),
+            h("input", { id: "rf-start-date", name: "startDate", type: "date", value: form.start_date, onChange: update("start_date") })
+          )
+        ),
+        h("label", { htmlFor: "rf-notes" }, "Address / Summary Notes"),
+        h("textarea", { id: "rf-notes", name: "notes", rows: 2, placeholder: "Additional details", value: form.notes, onChange: update("notes") }),
+        h("button", { id: "rf-submit", type: "submit" }, "Submit Partner Intake")
+      ),
+      submitted ? h("div", { className: "alert-ok", style: { marginTop: 14 } }, "Partner intake submitted successfully.") : null,
+      h("details", { open: true, style: { marginTop: 22, padding: 14, background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10 } },
+        h("summary", { style: { color: "#475569", fontSize: 12.5, fontWeight: 600, cursor: "pointer" } }, "Submission Payload Preview"),
+        h("pre", { id: "react-state-json", style: { fontSize: 12, color: "#1e293b", marginBottom: 0, overflowX: "auto", background: "transparent", border: "none", padding: "8px 0 0" } }, JSON.stringify(form, null, 2))
+      )
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("react-root")).render(h(ControlledForm));
+</script>
+{% endblock %}

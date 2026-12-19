@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Vendor Step 3 — Apex Vendor Portal{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="steps-bar">
+    <span>1. Company Info</span>
+    <span>2. Address & Docs</span>
+    <span class="current">3. Review & Submit</span>
+  </div>
+  <h1>Vendor Registration — Review & Submit</h1>
+  <table>
+    <tbody>
+      {% for k, v in draft.items() %}
+      <tr><th style="width:200px;">{{ k }}</th><td>{{ v }}</td></tr>
+      {% else %}
+      <tr><td colspan="2" style="color:var(--muted);">No draft data yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <form method="post" action="/vendor/step3">
+    {% if break_mode == 'normal' or break_mode == 'modal' %}
+      <button id="btn-submit-vendor" type="submit" data-testid="submit-vendor-btn">Submit Vendor Registration</button>
+    {% elif break_mode == 'rename' %}
+      <!-- Fault-injection: id, class, and data-testid renamed -->
+      <button id="v2-final-confirm-x9" class="primary-action-v2" type="submit" data-testid="confirm-onboarding-v2" aria-label="Finalize Onboarding">Complete Vendor Onboarding</button>
+    {% elif break_mode == 'move' %}
+      <!-- Fault-injection: moved into a nested container with new wrapper & attributes -->
+      <div class="alt-wrapper">
+        <p style="font-size:12px;color:#b45309;margin:0 0 8px;font-weight:600;">Additional Confirmation Actions</p>
+        <div class="nested-actions-bar">
+          <button id="relocated-send-btn" name="final_send_action" type="submit" aria-label="Send Registration">Send Final Registration</button>
+        </div>
+      </div>
+    {% elif break_mode == 'remove' %}
+      <!-- Fault-injection: submit button intentionally missing to trigger circuit breaker -> paused -->
+      <div class="alert-err" style="margin-top:16px;">
+        <strong>Service Notice:</strong> Primary submission action is temporarily unavailable. Please contact support or retry shortly.
+      </div>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

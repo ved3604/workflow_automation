@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResilientAuto — Complete A-to-Z Project Overview (Moksh Tech Assignment 04)</title>
+  <style>
+    :root {
+      --bg:#f4f6f9; --panel:#ffffff; --muted:#64748b; --text:#0f172a; --heading:#020617;
+      --accent:#2563eb; --accent-soft:#eff6ff; --indigo:#4f46e5;
+      --ok:#15803d; --ok-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7;
+      --bad:#b91c1c; --bad-bg:#fee2e2; --heal:#6d28d9; --heal-bg:#ede9fe;
+      --border:#e2e8f0; --shadow:0 2px 6px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.04);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Inter', system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); line-height:1.58; -webkit-font-smoothing:antialiased; }
+    .hero { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%); color:#fff; padding:54px 24px 48px; }
+    .hero-inner { max-width:1100px; margin:0 auto; }
+    .eyebrow { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px; }
+    .hero h1 { font-size:34px; margin:0 0 12px; letter-spacing:-0.02em; line-height:1.18; }
+    .hero p { font-size:16px; max-width:780px; color:#dbeafe; margin:0 0 22px; }
+    .hero-meta { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:#bfdbfe; }
+    .wrap { max-width:1100px; margin:-24px auto 60px; padding:0 20px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:26px; }
+    .kpi { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); }
+    .kpi .lbl { font-size:11px; text-transform:uppercase; font-weight:700; color:var(--muted); letter-spacing:.04em; }
+    .kpi .num { font-size:28px; font-weight:800; margin:6px 0 2px; letter-spacing:-0.02em; color:var(--heading); }
+    .kpi .sub { font-size:12px; color:var(--muted); }
+    section.card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:26px 28px; margin-bottom:22px; box-shadow:var(--shadow); }
+    h2 { font-size:20px; margin:0 0 6px; color:var(--heading); letter-spacing:-0.015em; }
+    .lead { color:var(--muted); margin:0 0 18px; font-size:14px; }
+    h3 { font-size:15px; margin:14px 0 6px; color:var(--heading); }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:15px; }
+    .step-pill { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:12px; margin-bottom:8px; }
+    .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; }
+    .b-ok { background:var(--ok-bg); color:var(--ok); }
+    .b-heal { background:var(--heal-bg); color:var(--heal); }
+    .b-warn { background:var(--warn-bg); color:var(--warn); }
+    .b-bad { background:var(--bad-bg); color:var(--bad); }
+    .b-blue { background:var(--accent-soft); color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { background:#f8fafc; color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; font-weight:700; }
+    code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+    code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-size:12.5px; color:#1e293b; }
+    pre { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:14px 16px; font-size:12.5px; overflow-x:auto; margin:10px 0 0; }
+    video { width:100%; border-radius:10px; border:1px solid var(--border); background:#0f172a; display:block; }
+    .arch-svg { width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:10px; background:#f8fafc; }
+    .toc { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .toc a { text-decoration:none; background:#fff; border:1px solid var(--border); color:#334155; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600; }
+    .toc a:hover { border-color:var(--accent); color:var(--accent); }
+    footer { text-align:center; padding:24px; color:var(--muted); font-size:12.5px; }
+    @media (max-width:860px) { .kpi-grid, .grid-4, .grid-3, .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Moksh Tech &middot; Assignment 04 &middot; Full Stack AI Developer</div>
+    <h1>ResilientAuto — AI-Assisted Browser Automation &amp; Context-Aware Form Extension</h1>
+    <p>A production-minded hybrid automation platform that runs web workflows deterministically at zero LLM cost, self-heals UI breakage through a validated 4-tier ladder, alerts humans via SMTP on critical outages, and includes a privacy-first Chrome MV3 extension that never sends user PII to the LLM.</p>
+    <div class="hero-meta">
+      <span><strong>Author:</strong> Ved Patel</span>
+      <span><strong>Stack:</strong> Python 3.12 &middot; FastAPI &middot; Async Playwright &middot; SQLAlchemy &middot; React + Vite 5 &middot; Chrome MV3 &middot; Groq / Gemini</span>
+      <span><strong>Verified:</strong> 18 / 18 Pytest &middot; Live 8-Scene HD Demo</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">LLM Call Lifecycle</div><div class="num" style="color:var(--ok);">0 &rarr; 1 &rarr; 0</div><div class="sub">Clean &rarr; Healed &rarr; Saved Reuse</div></div>
+    <div class="kpi"><div class="lbl">DOM Pruning Reduction</div><div class="num" style="color:var(--accent);">91.0%</div><div class="sub">6,388 &rarr; 576 chars (~144 est. tok)</div></div>
+    <div class="kpi"><div class="lbl">Automated Tests</div><div class="num" style="color:var(--heal);">18 / 18</div><div class="sub">Privacy, Isolation, E2E &amp; React 18</div></div>
+    <div class="kpi"><div class="lbl">Console / Page Errors</div><div class="num" style="color:var(--ok);">0</div><div class="sub">Across all 8 recorded UI scenes</div></div>
+  </div>
+
+  <div class="toc">
+    <a href="#video">Demo Video</a>
+    <a href="#architecture">System Architecture</a>
+    <a href="#healing">Healing Ladder</a>
+    <a href="#proof">Verified Runs</a>
+    <a href="#extension">Chrome Extension (MV3)</a>
+    <a href="#controlplane">Super-Admin &amp; SMTP</a>
+    <a href="#security">Security Model</a>
+    <a href="#structure">Repo Structure</a>
+    <a href="#quickstart">Quickstart</a>
+  </div>
+
+  <section class="card" id="video">
+    <h2>1. Live Recorded Demo (8-Scene HD Walkthrough)</h2>
+    <p class="lead">Recorded directly in a fresh isolated 1280&times;720 Playwright Chromium browser against live Groq (<code>openai/gpt-oss-120b</code>), covering the new light-theme <strong>ResilientAuto Control Plane</strong> and <strong>Nexus Vendor Hub</strong>.</p>
+    <video controls preload="metadata">
+      <source src="recordings/demo_full_ui.webm" type="video/webm" />
+      Your browser does not support embedded WebM playback. Open <code>recordings/demo_full_ui.webm</code> directly.
+    </video>
+    <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;">Scenes included: (1) Admin login &amp; multi-site console &rarr; (2) Nexus Vendor Hub &rarr; (3) Clean 28-step E2E (0 LLM) &rarr; (4) <code>mode=rename</code> Groq heal (50/50 screenshot + repair diff) &rarr; (5) Re-run zero-LLM reuse &rarr; (6) <code>mode=remove</code> pause, critical alert log &amp; Resume &rarr; (7) Unrecoverable outage Abort &rarr; (8) React 18 Partner Intake live injection &amp; audit tabs.</p>
+  </section>
+
+  <section class="card" id="architecture">
+    <h2>2. System Architecture (End-to-End Flow)</h2>
+    <p class="lead">Pure scripts break on UI changes; pure AI agents are too slow, expensive, and unpredictable. ResilientAuto combines deterministic execution with targeted, validated AI repair.</p>
+    <svg class="arch-svg" viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+      <!-- Dashboard -->
+      <rect x="24" y="34" width="210" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="129" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Super-Admin Dashboard</text>
+      <text x="129" y="84" text-anchor="middle" font-size="11" fill="#475569">React + Vite 5 (:5173)</text>
+      <text x="129" y="102" text-anchor="middle" font-size="10.5" fill="#64748b">Multi-Site &middot; Auth &middot; SMTP &middot; Artifacts</text>
+      <!-- Extension -->
+      <rect x="24" y="172" width="210" height="92" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+      <text x="129" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Chrome Extension (MV3)</text>
+      <text x="129" y="222" text-anchor="middle" font-size="11" fill="#475569">Side Panel &middot; Zero Build Step</text>
+      <text x="129" y="240" text-anchor="middle" font-size="10.5" fill="#64748b">Keys-Only LLM &middot; MAIN-World Inject</text>
+      <!-- Backend -->
+      <rect x="310" y="24" width="350" height="252" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="485" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">FastAPI Backend (:8000)</text>
+      <rect x="330" y="64" width="145" height="50" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="402" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">REST API + Dual Auth</text>
+      <text x="402" y="102" text-anchor="middle" font-size="10" fill="#64748b">Bearer + X-API-Key</text>
+      <rect x="495" y="64" width="145" height="50" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="567" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Playwright Engine</text>
+      <text x="567" y="102" text-anchor="middle" font-size="10" fill="#64748b">Isolated BrowserContext</text>
+      <rect x="330" y="132" width="145" height="50" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="402" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">DOM Pruner</text>
+      <text x="402" y="170" text-anchor="middle" font-size="10" fill="#64748b">Modal Scope &middot; Top-40 &middot; 2k cap</text>
+      <rect x="495" y="132" width="145" height="50" rx="7" fill="#faf5ff" stroke="#a78bfa"/>
+      <text x="567" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Healing Ladder</text>
+      <text x="567" y="170" text-anchor="middle" font-size="10" fill="#6d28d9">Pydantic &middot; Conf &ge; 0.60</text>
+      <rect x="330" y="200" width="145" height="56" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="402" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">SMTP Alert Notifier</text>
+      <text x="402" y="240" text-anchor="middle" font-size="10" fill="#b45309">Fernet + NotificationLog</text>
+      <rect x="495" y="200" width="145" height="56" rx="7" fill="#dcfce7" stroke="#22c55e"/>
+      <text x="567" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">SQLAlchemy + Artifacts</text>
+      <text x="567" y="240" text-anchor="middle" font-size="10" fill="#15803d">SQLite / Postgres-ready</text>
+      <!-- Target & LLM -->
+      <rect x="742" y="34" width="214" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="849" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Nexus Vendor Hub</text>
+      <text x="849" y="84" text-anchor="middle" font-size="11" fill="#475569">Flask B2B Sandbox (:5001)</text>
+      <text x="849" y="102" text-anchor="middle" font-size="10.5" fill="#64748b">5-pg table &middot; 3-pg form &middot; React 18</text>
+      <rect x="742" y="172" width="214" height="92" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="849" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">LLM Layer (Fallback)</text>
+      <text x="849" y="222" text-anchor="middle" font-size="11" fill="#475569">Groq (gpt-oss-120b)</text>
+      <text x="849" y="240" text-anchor="middle" font-size="10.5" fill="#64748b">&rarr; Gemini Flash Lite (429 retry)</text>
+      <!-- Arrows -->
+      <line x1="234" y1="80" x2="310" y2="80" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+      <line x1="234" y1="218" x2="310" y2="158" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+      <line x1="660" y1="80" x2="742" y2="80" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+      <line x1="660" y1="160" x2="742" y2="218" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+      <path d="M 234 246 Q 510 296 780 126" fill="none" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+    </svg>
+  </section>
+
+  <section class="card" id="healing">
+    <h2>3. The 4-Tier Self-Healing Ladder &amp; Real Validation Catches</h2>
+    <p class="lead">Every step executes deterministically first. The LLM is only touched as a last resort — and never trusted blindly.</p>
+    <div class="grid-4">
+      <div class="box"><div class="step-pill">0</div><h3>Blocking Modal Check</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Detects visible <code>[role="dialog"]</code> overlays and dismisses them automatically — <strong>0 LLM calls</strong>.</p></div>
+      <div class="box"><div class="step-pill">1</div><h3>Stored Fallbacks</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Tries previously working selectors saved in the step's fallback history — <strong>0 LLM calls</strong>.</p></div>
+      <div class="box"><div class="step-pill">2</div><h3>Semantic Locators</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Derives Playwright <code>role=button</code> / <code>label=</code> locators from saved intent text — <strong>0 LLM calls</strong>.</p></div>
+      <div class="box" style="border-color:#c4b5fd; background:#faf5ff;"><div class="step-pill" style="background:var(--heal);">3</div><h3>Validated LLM Repair</h3><p style="font-size:12.5px; color:#4c1d95; margin:0;">Prunes DOM (<strong>-91.0%</strong>), wraps in <code>&lt;UNTRUSTED_PAGE_DATA&gt;</code>, enforces Pydantic + <code>conf &ge; 0.60</code> + <code>count == 1</code>, saves <strong>only on retry success</strong>.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="box" style="border-left:4px solid var(--ok);"><strong>Real Catch #1 — Invalid Attribute Rejected:</strong> Groq initially echoed <code>button[data_testid="..."]</code> (matching our old underscore key). Our live <code>count == 1 &amp;&amp; is_visible()</code> gate rejected it immediately; switching pruner keys to exact HTML <code>data-testid</code> fixed healing on first try.</div>
+      <div class="box" style="border-left:4px solid var(--warn);"><strong>Real Catch #2 — Nav-Link Hallucination Blocked:</strong> During a <code>mode=remove</code> outage, the LLM tried clicking the header link <code>Vendor Form</code>. Adding an explicit anti-hallucination rule + <code>confidence &ge; 0.60</code> gate forced outages to cleanly <strong>PAUSE</strong> &amp; alert operators.</div>
+    </div>
+  </section>
+
+  <section class="card" id="proof">
+    <h2>4. Verified Run Results &amp; Real Metrics</h2>
+    <table>
+      <thead><tr><th>Run</th><th>Scenario</th><th>Outcome</th><th>LLM Calls</th><th>Healed</th><th>Alert Logged</th></tr></thead>
+      <tbody>
+        <tr><td><code>#1</code></td><td>Clean 28-step E2E (login, 5-pg table / 25 rows, 3-pg form w/ upload, iframe, CSV)</td><td><span class="badge b-ok">succeeded</span></td><td><strong>0</strong></td><td>0</td><td>No</td></tr>
+        <tr><td><code>#2</code></td><td><code>BREAK: rename</code> (<code>#btn-submit-vendor</code> &rarr; <code>[data-testid="confirm-onboarding-v2"]</code>)</td><td><span class="badge b-heal">succeeded</span></td><td><strong>1</strong></td><td>1</td><td>No</td></tr>
+        <tr><td><code>#3</code></td><td>Portal <strong>still broken</strong> (<code>rename</code>) — saved fix reused deterministically</td><td><span class="badge b-ok">succeeded</span></td><td><strong>0</strong></td><td>0</td><td>No</td></tr>
+        <tr><td><code>#4</code></td><td><code>BREAK: remove</code> &rarr; <code>paused</code> &rarr; Alert logged &rarr; Human clicked <strong>Resume</strong></td><td><span class="badge b-ok">succeeded</span></td><td>2</td><td>0</td><td><span class="badge b-warn">critical</span></td></tr>
+        <tr><td><code>#5</code></td><td><code>BREAK: remove</code> &rarr; <code>paused</code> &rarr; Alert logged &rarr; Human clicked <strong>Abort</strong></td><td><span class="badge b-bad">aborted</span></td><td>2</td><td>0</td><td><span class="badge b-warn">critical</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;">Additional automated proof: <strong><code>BREAK: modal</code></strong> dismissed 4 popups with <code>0</code> LLM calls (<code>scripts/demo.py</code>); <strong><code>BREAK: move</code></strong>, <strong><code>manual_selector</code></strong>, <strong><code>storage_state</code></strong>, JSON/CSV uploads, dual-user cookie isolation, and live <strong>React 18</strong> injection all pass in <code>pytest</code> (<strong>18/18</strong>).</p>
+  </section>
+
+  <section class="card" id="extension">
+    <h2>5. Chrome Extension (Manifest V3) — Privacy-First Autofill</h2>
+    <p class="lead">Zero build step (load unpacked from <code>extension/</code>), least-privilege permissions (no <code>&lt;all_urls&gt;</code>), and zero PII exposure to third-party LLMs.</p>
+    <div class="grid-4">
+      <div class="box"><div class="step-pill">1</div><h3>Scan Live Form</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Reads labels, types, options, and headings; skips password, hidden, and file inputs.</p></div>
+      <div class="box"><div class="step-pill">2</div><h3>Keys-Only AI Map</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Sends ONLY descriptors + profile <strong>key names</strong> (never values!) to Groq. Verified by automated spy test.</p></div>
+      <div class="box"><div class="step-pill">3</div><h3>Local Review &amp; Edit</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Side Panel merges values locally in the browser with confidence scores &amp; checkboxes.</p></div>
+      <div class="box"><div class="step-pill">4</div><h3>MAIN-World Inject</h3><p style="font-size:12.5px; color:var(--muted); margin:0;">Uses native prototype value setter + React <code>_valueTracker</code> reset + custom <code>combobox</code> click so SPA state updates.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="controlplane">
+    <h2>6. Super-Admin Control Plane, Multi-Site &amp; SMTP Alerts</h2>
+    <div class="grid-3">
+      <div class="box"><span class="badge b-blue">Multi-Tenant</span><h3>Site-First Workspace UX</h3><p style="font-size:13px; color:var(--muted); margin:0;">Global console shows site counts and <code>+ Add Customer Site</code>. Selecting any portal switches the left menu to that site's scoped Runs, Workflows, Healed Selectors, Profiles, and Extension Logs.</p></div>
+      <div class="box"><span class="badge b-warn">Alerts &amp; SMTP</span><h3>Critical Incident Notifications</h3><p style="font-size:13px; color:var(--muted); margin:0;">Circuit-breaker pauses and site outages always persist to <code>notification_logs</code> and send real STARTTLS emails via <code>smtplib</code> when SMTP is configured (password Fernet-encrypted).</p></div>
+      <div class="box"><span class="badge b-ok">Performance</span><h3>Smart Conditional Polling</h3><p style="font-size:13px; color:var(--muted); margin:0;">Fetches once on navigation (zero idle log spam!) and enables 2.5s auto-polling only while a workflow is actively <code>queued</code> or <code>running</code>, with a manual Refresh button.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="security">
+    <h2>7. Security &amp; Threat Model Summary</h2>
+    <table>
+      <thead><tr><th>Threat</th><th>Control Implemented</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Secret leakage to LLM</strong></td><td>Credentials encrypted with <strong>Fernet</strong>; workflows store <code>{{secret:name}}</code> resolved strictly inside Playwright runner.</td></tr>
+        <tr><td><strong>PII leakage via Extension</strong></td><td><code>POST /extension/map</code> sends only descriptors + profile <strong>key names</strong> — never values (proven in <code>tests/test_api.py</code>).</td></tr>
+        <tr><td><strong>Indirect Prompt Injection</strong></td><td>Hidden bait stripped by pruner (tested vs honeypot in <code>base.html</code>), wrapped in <code>&lt;UNTRUSTED_PAGE_DATA&gt;</code>, Pydantic action allowlist (<code>click|fill|select|check</code>), rejects <code>javascript:</code>/<code>eval(</code>/<code>alert(</code>.</td></tr>
+        <tr><td><strong>Over-broad Extension Scope</strong></td><td>MV3 permissions restricted to <code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>sidePanel</code>; <code>host_permissions</code> ONLY <code>http://localhost:8000/*</code>.</td></tr>
+        <tr><td><strong>Unauthorized API / UI Access</strong></td><td>Admin Sign-In uses HMAC-signed Bearer token (no creds shown on login UI); runners/extension use <code>X-API-Key</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="structure">
+    <h2>8. Clean GitHub Repository Structure</h2>
+    <pre>resilient-browser-automation/
+├── backend/                  # FastAPI API, Playwright engine, DOM pruner, healer, LLM client, SMTP notifier, Dockerfile
+├── mock-portal/              # Nexus Vendor Hub (light-theme B2B SaaS sandbox + /admin/break fault injection)
+├── dashboard/                # React + Vite 5 Super-Admin Control Plane (light theme, multi-site, SMTP, auth)
+├── extension/                # Chrome MV3 Side Panel Extension (vanilla JS, zero build step, keys-only privacy)
+├── scripts/                  # start_all.ps1, demo.py (6-step CLI proof), record_demo_video.py
+├── tests/                    # 18 automated pytest tests (pruner, healer, privacy, E2E, cookie isolation, React 18)
+├── recordings/
+│   └── demo_full_ui.webm     # 8-scene 1280x720 HD UI walkthrough video (13.04 MB)
+├── PROJECT_OVERVIEW.html     # This self-contained visual A-to-Z explanation
+├── ARCHITECTURE.md           # Full technical design, Mermaid diagrams, real metrics & trade-offs
+├── README.md                 # 5-command local quickstart + Docker Compose reviewer instructions
+├── docker-compose.yml        # One-command containerized setup (Playwright base image)
+├── pytest.ini                # Zero-config test runner settings
+├── .env.example              # Safe environment variable template (no secrets committed)
+└── .gitignore                # Excludes .env, venv/, node_modules/, runtime DB & local notes</pre>
+  </section>
+
+  <section class="card" id="quickstart">
+    <h2>9. Quickstart (5 Commands on Windows PowerShell)</h2>
+    <pre>Copy-Item .env.example .env                                                                 # 1. Configure keys
+.\venv\Scripts\pip.exe install -r backend\requirements.txt -r mock-portal\requirements.txt   # 2. Install Python deps
+.\venv\Scripts\playwright.exe install chromium                                               #    + Chromium
+cd dashboard; npm install; cd ..                                                             # 3. Install Dashboard deps
+.\scripts\start_all.ps1                                                                      # 4. Launch all 3 services
+.\venv\Scripts\pytest.exe -v                                                                 # 5. Run all 18 tests</pre>
+    <p style="font-size:13px; color:var(--muted); margin:12px 0 0;">Docker Compose config (<code>docker-compose.yml</code>) is included for Linux/Docker reviewers. Full verification was performed locally on Windows (Python 3.12.4, Node 18.20.4) because WSL2/Docker Desktop is not installed on the development machine.</p>
+  </section>
+</div>
+
+<footer>ResilientAuto &middot; Built by Ved Patel for Moksh Tech (Assignment 04 — Full Stack AI Developer Assessment)</footer>
+</body>
+</html>

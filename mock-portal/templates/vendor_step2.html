@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Vendor Step 2 — Apex Vendor Portal{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="steps-bar">
+    <span>1. Company Info</span>
+    <span class="current">2. Address & Docs</span>
+    <span>3. Review & Submit</span>
+  </div>
+  <h1>Vendor Registration — Step 2</h1>
+  <form method="post" action="/vendor/step2" enctype="multipart/form-data">
+    <label for="address">Street Address</label>
+    <textarea id="address" name="address" rows="2" placeholder="Building, Street, Area">{{ draft.get('address','') }}</textarea>
+    <div class="grid">
+      <div>
+        <label for="city">City</label>
+        <input id="city" name="city" type="text" value="{{ draft.get('city','') }}" placeholder="Ahmedabad" />
+      </div>
+      <div>
+        <label for="state">State</label>
+        <input id="state" name="state" type="text" value="{{ draft.get('state','') }}" placeholder="Gujarat" />
+      </div>
+      <div>
+        <label for="postal_code">Postal Code</label>
+        <input id="postal_code" name="postal_code" type="text" value="{{ draft.get('postal_code','') }}" placeholder="380009" />
+      </div>
+      <div>
+        <label for="tax_id">Tax / GST ID</label>
+        <input id="tax_id" name="tax_id" type="text" value="{{ draft.get('tax_id','') }}" placeholder="24ABCDE1234F1Z5" />
+      </div>
+    </div>
+    <label for="document">Compliance Document (optional)</label>
+    <input id="document" name="document" type="file" />
+    <div style="display:flex; gap:10px;">
+      <a class="btn btn-secondary" href="/vendor/step1">Back</a>
+      <button id="btn-step2-next" type="submit">Continue to Review</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

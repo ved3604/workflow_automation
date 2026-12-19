@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Resilient Form Autofill</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>Form Autofill Assistant</h1>
+    <p class="subtitle">Privacy-first: sends only field descriptors &amp; profile <strong>keys</strong> to the LLM.</p>
+  </header>
+
+  <section class="card">
+    <label for="backend-url">Backend URL</label>
+    <input id="backend-url" type="text" value="http://localhost:8000" />
+    <label for="api-key">API Key (<code>X-API-Key</code>)</label>
+    <input id="api-key" type="password" placeholder="Paste API_KEY from .env" />
+    <div class="row">
+      <button id="btn-save-cfg" class="btn-secondary">Save</button>
+      <button id="btn-load-profiles">Load Profiles</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <label for="profile-select">Source Profile</label>
+    <select id="profile-select">
+      <option value="">-- Load profiles first --</option>
+    </select>
+    <button id="btn-analyze" class="btn-full">1. Analyze Active Page Form</button>
+  </section>
+
+  <section id="review-section" class="card hidden">
+    <div class="section-head">
+      <h2>2. Review &amp; Edit Before Inject</h2>
+      <span id="privacy-badge" class="badge">Keys-only LLM</span>
+    </div>
+    <div id="model-meta" class="meta"></div>
+    <div id="mapping-list"></div>
+    <button id="btn-inject" class="btn-full btn-success">3. Inject Selected Fields</button>
+  </section>
+
+  <section id="status-bar" class="status">Ready.</section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { margin:0; padding:22px; font-family:system-ui,sans-serif; background:#f8fafc; color:#0f172a; }
+    label { display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:6px; }
+    input { padding:9px 12px; border-radius:7px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-size:14px; width:260px; }
+    button { padding:9px 16px; border:none; border-radius:7px; background:#2563eb; color:#ffffff; font-weight:600; cursor:pointer; margin-left:8px; font-size:13.5px; }
+    .ok { margin-top:14px; color:#15803d; background:#dcfce7; border:1px solid #bbf7d0; padding:8px 12px; border-radius:7px; font-weight:600; font-size:13px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <h3 style="margin-top:0; font-size:16px;">Authorization Check</h3>
+  <form method="post" action="/iframe-content">
+    <label for="partner_code">Partner Authorization Code</label>
+    <input id="partner_code" name="partner_code" type="text" placeholder="e.g. PTR-2026" required />
+    <button id="btn-verify-partner" type="submit">Verify Code</button>
+  </form>
+  {% if ack %}<div id="iframe-ack" class="ok">{{ ack }}</div>{% endif %}
+</body>
+</html>

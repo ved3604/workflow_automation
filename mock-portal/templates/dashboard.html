@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Vendor Directory — Nexus Vendor Hub{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <h1>Vendor Directory</h1>
+      <p style="color:var(--muted); margin:0; font-size:13.5px;">Page {{ page }} of {{ total_pages }} &middot; {{ total_rows }} registered partners</p>
+    </div>
+    <a id="cta-new-vendor" class="btn" style="margin-top:0;" href="/vendor/step1">+ Onboard Vendor</a>
+  </div>
+  <table id="vendors-table">
+    <thead>
+      <tr><th>Partner ID</th><th>Vendor Name</th><th>Category</th><th>Location</th><th>Status</th><th>Compliance Score</th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td style="font-family:ui-monospace,monospace; font-size:12.5px; color:#475569;">{{ r.id }}</td>
+        <td style="font-weight:600;">{{ r.name }}</td>
+        <td>{{ r.category }}</td>
+        <td>{{ r.city }}</td>
+        <td><span class="status-pill {% if r.status == 'Active' %}pill-active{% else %}pill-pending{% endif %}">{{ r.status }}</span></td>
+        <td style="font-weight:600;">{{ r.score }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="pagination">
+    {% if page > 1 %}<a id="page-prev" href="/dashboard?page={{ page - 1 }}">&larr; Prev</a>{% endif %}
+    {% for p in range(1, total_pages + 1) %}
+      <a href="/dashboard?page={{ p }}" class="{% if p == page %}active{% endif %}">{{ p }}</a>
+    {% endfor %}
+    {% if page < total_pages %}<a id="page-next" href="/dashboard?page={{ page + 1 }}">Next &rarr;</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

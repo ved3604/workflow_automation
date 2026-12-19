@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Vendor Step 1 — Apex Vendor Portal{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="steps-bar">
+    <span class="current">1. Company Info</span>
+    <span>2. Address & Docs</span>
+    <span>3. Review & Submit</span>
+  </div>
+  <h1>Vendor Registration — Step 1</h1>
+  <form method="post" action="/vendor/step1">
+    <div class="grid">
+      <div>
+        <label for="company_name">Company Name</label>
+        <input id="company_name" name="company_name" type="text" value="{{ draft.get('company_name','') }}" placeholder="Acme Solutions Pvt. Ltd." required />
+      </div>
+      <div>
+        <label for="contact_name">Primary Contact Name</label>
+        <input id="contact_name" name="contact_name" type="text" value="{{ draft.get('contact_name','') }}" placeholder="Full name" required />
+      </div>
+      <div>
+        <label for="email">Business Email</label>
+        <input id="email" name="email" type="email" value="{{ draft.get('email','') }}" placeholder="ops@company.com" required />
+      </div>
+      <div>
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel" value="{{ draft.get('phone','') }}" placeholder="+91 9876543210" />
+      </div>
+      <div>
+        <label for="category">Vendor Category</label>
+        <select id="category" name="category">
+          {% for opt in ['Cloud Services', 'IT Consulting', 'Logistics', 'SaaS Software', 'Security'] %}
+          <option value="{{ opt }}" {% if draft.get('category') == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="inc_date">Incorporation Date</label>
+        <input id="inc_date" name="inc_date" type="date" value="{{ draft.get('inc_date','') }}" />
+      </div>
+    </div>
+    <label style="margin-top:16px; display:flex; align-items:center; gap:8px; color:var(--text);">
+      <input id="agreed" name="agreed" type="checkbox" {% if draft.get('agreed') %}checked{% endif %} />
+      I confirm the company details are accurate and comply with onboarding policy.
+    </label>
+    <button id="btn-step1-next" type="submit">Continue to Step 2</button>
+  </form>
+</div>
+{% endblock %}

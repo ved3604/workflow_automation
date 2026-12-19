@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Downloads — Apex Vendor Portal{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Exports & Recent Submissions</h1>
+  <p><a id="download-vendors-csv" class="btn" href="/downloads/vendors.csv">Download Vendors CSV</a></p>
+  <h3>Recent Vendor Submissions ({{ submissions|length }})</h3>
+  <table>
+    <thead><tr><th>Company</th><th>Contact</th><th>City</th><th>By</th><th>Mode</th></tr></thead>
+    <tbody>
+      {% for s in submissions %}
+      <tr><td>{{ s.company_name }}</td><td>{{ s.contact_name }}</td><td>{{ s.city }}</td><td>{{ s.submitted_by }}</td><td>{{ s.break_mode }}</td></tr>
+      {% else %}
+      <tr><td colspan="5" style="color:var(--muted);">No submissions yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

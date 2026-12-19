@@ -1,0 +1,32 @@
+# Environment / Secrets
+.env
+*.env
+dashboard/.env
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Dashboard build output
+dashboard/node_modules/
+dashboard/dist/
+
+# Runtime data & local uploads
+data/app.db
+data/app.db-*
+data/storage_states/
+data/artifacts/
+data/uploads/
+data/downloads/
+mock-portal/uploads/
+
+# Local private reference files (screenshots, study notes, source docx)
+_local_reference/
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

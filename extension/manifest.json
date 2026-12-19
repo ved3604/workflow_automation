@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Resilient Form Autofill Assistant",
+  "version": "1.0.0",
+  "description": "Context-aware, privacy-first form mapping & autofill companion for Resilient Browser Automation.",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "host_permissions": ["http://localhost:8000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Form Autofill Side Panel"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

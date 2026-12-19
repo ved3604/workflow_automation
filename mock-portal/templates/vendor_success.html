@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Submitted — Apex Vendor Portal{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="alert-ok"><strong>Success!</strong> Vendor registration submitted.</div>
+  <p id="confirmation-text">Vendor <strong>{{ record.get('company_name', 'Unknown') }}</strong> has been recorded for review.</p>
+  <a class="btn" href="/dashboard">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "steps": [
+    {
+      "step": 1,
+      "name": "clean_e2e",
+      "status": "succeeded",
+      "llm_calls": 0,
+      "rows_extracted": 25
+    },
+    {
+      "step": 2,
+      "name": "break_rename_heal",
+      "status": "succeeded",
+      "llm_calls": 1,
+      "old_selector": "#btn-submit-vendor",
+      "new_selector": "[data-testid=\"confirm-onboarding-v2\"]",
+      "source": "llm",
+      "model": "groq:openai/gpt-oss-120b",
+      "dom_stats": {
+        "modal_active": false,
+        "modal_id": null,
+        "raw_html_chars": 6388,
+        "pruned_chars": 576,
+        "est_tokens_raw": 1597,
+        "est_tokens_pruned": 144,
+        "reduction_pct": 91.0,
+        "total_candidates_found": 7,
+        "kept_candidates": 7
+      },
+      "llm_tokens": {
+        "prompt": 597,
+        "completion": 200,
+        "total": 797
+      }
+    },
+    {
+      "step": 3,
+      "name": "reuse_healed_zero_llm",
+      "status": "succeeded",
+      "llm_calls": 0
+    },
+    {
+      "step": 4,
+      "name": "break_remove_paused",
+      "paused": true,
+      "status": "paused",
+      "llm_calls": 2
+    },
+    {
+      "step": 5,
+      "name": "human_takeover_resume",
+      "final_status": "succeeded"
+    },
+    {
+      "step": 6,
+      "name": "break_modal_dismissed",
+      "status": "succeeded",
+      "llm_calls": 0,
+      "healed": 4
+    }
+  ]
+}
