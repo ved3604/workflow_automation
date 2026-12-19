@@ -253,7 +253,7 @@ docker-compose up --build
 
 <div align="center">
 
-**Built with care by [Ved Patel](https://github.com/ved3604) for Moksh Tech — Assignment 04**
+**Built with care by [Ved Patel](https://github.com/ved3604)**
 
 *Full Stack AI Developer Assessment*
 
